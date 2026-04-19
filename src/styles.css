@@ -1,1 +1,31 @@
-/* You can add global styles to this file, and also import other style files */
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(217, 166, 104, 0.22), transparent 35%),
+    linear-gradient(180deg, #f8efe2 0%, #f3e5d2 56%, #ead7bf 100%);
+  color: #2d1d10;
+  font-family:
+    'Segoe UI',
+    Tahoma,
+    Geneva,
+    Verdana,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
