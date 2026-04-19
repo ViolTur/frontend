@@ -92,8 +92,12 @@ export class App implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly runtimeOrigin =
     typeof window !== 'undefined' ? window.location.origin : 'http://localhost:4200';
+  private readonly productionBackendUrl =
+    'https://spacommentsapp-afaba0e3cmhhe3c2.swedencentral-01.azurewebsites.net';
   private readonly backendBaseUrl =
-    this.runtimeOrigin.includes('localhost:4200') ? 'http://localhost:5165' : '';
+    this.runtimeOrigin.includes('localhost:4200')
+      ? 'http://localhost:5165'
+      : this.productionBackendUrl;
   private readonly apiUrl = `${this.backendBaseUrl}/api/comments`;
   private readonly captchaApiUrl = `${this.backendBaseUrl}/api/captcha`;
   private readonly fileBaseUrl = this.backendBaseUrl;
