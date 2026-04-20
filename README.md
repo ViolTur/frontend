@@ -1,59 +1,80 @@
-# CommentsApp
+# Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+Angular SPA for the comments test task.
 
-## Development server
+## What is implemented
 
-To start a local development server, run:
+- root comments list with paging and sorting
+- nested replies
+- reply to reply
+- captcha flow in modal before submit
+- HTML toolbar for allowed tags
+- attachment upload and preview
+- long comment collapse / expand
+- lightbox preview for images and text attachments
+- credentials save to browser storage
 
-```bash
-ng serve
-```
+## Tech stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 21
+- TypeScript
+- nginx for container runtime
 
-## Code scaffolding
+## Local development
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Install dependencies:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Run dev server:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Frontend runs on:
 
-For end-to-end (e2e) testing, run:
+```txt
+http://localhost:4200
+```
+
+## Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Production output:
 
-## Additional Resources
+```txt
+dist/comments-app/browser
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Backend API
+
+The app uses:
+
+- local backend in dev: `http://localhost:5165`
+- Azure backend in deployed mode: `https://spacommentsapp-afaba0e3cmhhe3c2.swedencentral-01.azurewebsites.net`
+
+## Docker
+
+Build image:
+
+```bash
+docker build -t comments-frontend .
+```
+
+Run container:
+
+```bash
+docker run --rm -p 8080:80 comments-frontend
+```
+
+Frontend will be available at:
+
+```txt
+http://localhost:8080
+```
